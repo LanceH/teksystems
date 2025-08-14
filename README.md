@@ -24,7 +24,7 @@ This is an online api that queries by address, any of the below should work but 
 # Install
 
 ```
-git checkout xxxx
+git clone git@github.com:LanceH/teksystems.git
 cd teksystems
 bundle
 rails db:create
