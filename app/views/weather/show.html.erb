@@ -1,0 +1,47 @@
+<% if @ip_guess %>
+    <div><%= @ip_guess %></div>
+<% end %>
+<% if @code != "200" %>
+    <div>Wttr did not find anything, so it guessed</div>
+<% end %>
+
+<form method="GET" action="/">
+    <table class="table">
+        <tr>
+            <th>Address:</th>
+            <td><input type="text" name="address" value="<%= @original_address %>"> <input type="Submit" name="submit" value="Go!"> <%= "from cache" if @cache %></td>
+        </tr>
+    </table>
+</form>
+
+
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">Location</th>
+      <th scope="col"><%= location %></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="col">Observation Time</th>
+      <td scope="col"><%= observation_time %></th>
+    </tr>
+    <tr>
+      <th scope="row">Currently</th>
+      <td><%= current_temp %></td>
+    </tr>
+    <tr>
+      <th scope="row">High</th>
+      <td><%= todays_high %></td>
+    </tr>
+    <tr>
+      <th scope="row">Low</th>
+      <td><%= todays_low %></td>
+    </tr>
+  </tbody>
+</table>
+
+<% @weather["weather"].each do |day| %>
+  <%= render "day", day: day %>
+<% end %>

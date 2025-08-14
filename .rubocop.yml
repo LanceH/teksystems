@@ -1,0 +1,6 @@
+inherit_gem: { rubocop-37signals: rubocop.yml }
+
+plugins: rubocop-rspec_rails
+
+AllCops:
+  SuggestExtensions: false

@@ -1,0 +1,21 @@
+  <hr/>
+  <p>
+    <h1><%= day["date"] %></h1>
+  </p>
+
+  <table class="table">
+    <tr>
+        <th>Time</th>
+        <th>Temp</th>
+        <th>Humidity</th>
+        </th></th>
+    </tr>
+    <% day["hourly"].each do |hour| %>
+        <tr>
+            <th><%= time_helper(hour["time"]) %></th>
+            <td><%= hour["tempF"] %></td>
+            <td><%= hour["humidity"] %></td>
+            <td><%= hour["weatherDesc"].first["value"] %></td>
+        </tr>
+    <% end %>
+  </table>
